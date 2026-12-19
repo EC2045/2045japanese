@@ -1,49 +1,169 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="改革日本語 Ver.3.2：CCVCC、拡張捨て仮名、三音高アクセント、漢字廃止の新正書法">
-<title>改革日本語｜文法・音韻・表記 Ver.3.2</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="東暦日本語の文字・音韻・表記規則。現代日本語との連続性を保ちながら、ひらがなとラテン文字を用いる表記体系。">
+<title>東暦日本語 — 文字・音韻・表記</title>
 <style>
-:root{color-scheme:light dark;--bg:#f7f8fc;--card:#fff;--fg:#192236;--muted:#596579;--line:#dce2eb;--accent:#17679a;--soft:#eaf3fa}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1724;--card:#182334;--fg:#ecf2fa;--muted:#b0becd;--line:#364357;--accent:#80c8f5;--soft:#22374a}}
+:root{color-scheme:light dark;--bg:#f6f7f9;--panel:#fff;--fg:#202630;--muted:#657080;--line:#dce1e8;--accent:#376b91;--soft:#eaf1f6}
+@media(prefers-color-scheme:dark){:root{--bg:#111820;--panel:#1b2631;--fg:#edf2f7;--muted:#b2bfcb;--line:#354452;--accent:#91c9ef;--soft:#263947}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.85}
-a{color:var(--accent)}header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}header>div{max-width:1030px;margin:auto;padding:.8rem 1.1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
-nav{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.85rem}main{max-width:1030px;margin:auto;padding:2.5rem 1.1rem 5rem}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.25;margin:.45rem 0}h2{margin-top:3rem;font-size:1.55rem}h3{font-size:1.1rem}p{max-width:77ch}.lead{color:var(--muted);font-size:1.05rem}.eyebrow{font-weight:700;letter-spacing:.14em;color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.4rem;margin:1rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.grid .card{margin:0}.pill{font-size:.8rem;background:var(--soft);padding:.25rem .65rem;border-radius:99px;color:var(--accent)}
-.sample{font-size:clamp(1.3rem,3.4vw,2rem);font-weight:700;line-height:2.1;overflow-wrap:anywhere}.hint,.note{color:var(--muted);font-size:.9rem}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}th,td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--soft)}.table-wrap{overflow-x:auto}
-code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:4px;padding:.12rem .3rem}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);padding:.55rem .8rem;font:inherit}
-button:hover{border-color:var(--accent)}.tone{display:flex;gap:.8rem;flex-wrap:wrap}.tone>div{min-width:120px;flex:1;text-align:center;background:var(--soft);border-radius:12px;padding:1rem}.big{font-size:2rem;font-weight:700}
-footer{border-top:1px solid var(--line);padding:2rem;text-align:center;color:var(--muted);font-size:.85rem}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+header>div{max-width:980px;margin:auto;padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.88rem}a{color:var(--accent)}main{max-width:980px;margin:auto;padding:2.4rem 1rem 5rem}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.2;margin:.3rem 0 1rem;letter-spacing:.02em}h2{font-size:1.55rem;margin:3.2rem 0 1rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}h3{font-size:1.08rem;margin:.2rem 0 .5rem}
+p{max-width:78ch;margin:.6rem 0 1rem}.eyebrow{color:var(--accent);font-weight:750;letter-spacing:.13em;font-size:.82rem}.lead{font-size:1.08rem;color:var(--muted);max-width:70ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:1.1rem 1.3rem;margin:1rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}.grid .panel{margin:0}
+.sample{font-size:clamp(1.25rem,3.5vw,1.8rem);font-weight:700;line-height:2;overflow-wrap:anywhere}.muted,.note{color:var(--muted);font-size:.9rem}
+code{background:var(--soft);padding:.12rem .35rem;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+table{border-collapse:collapse;width:100%;background:var(--panel)}th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft)}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem}.pair>div{padding:.8rem;background:var(--soft);border-radius:10px}
+.big{font-size:1.6rem;font-weight:750}.tag{display:inline-block;border-radius:99px;background:var(--soft);color:var(--accent);padding:.12rem .6rem;font-size:.8rem}
+footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:2rem 1rem;font-size:.85rem}
 </style>
 </head>
 <body>
-<header><div><strong>改革日本語 <span class="pill">Ver.3.2</span></strong><nav aria-label="目次"><a href="#phonology">音韻</a><a href="#script">文字</a><a href="#tone">三音高</a><a href="#lexicon">語彙</a><a href="#examples">例文</a><a href="#status">策定状況</a></nav></div></header>
+<header><div><strong>東暦日本語 <span class="tag">仕様書</span></strong><nav><a href="#concept">概要</a><a href="#script">文字</a><a href="#vowels">母音</a><a href="#consonants">子音</a><a href="#syllable">音節</a><a href="#writing">表記</a><a href="#examples">例</a></nav></div></header>
 <main>
-<section><div class="eyebrow">JAPANESE ORTHOGRAPHY REFORM / PROPOSAL</div><h1>改革日本語</h1><p class="lead">現代日本語の文法を受け継ぎながら、音節構造・綴り・アクセントを作り直す。漢字を使わず、カタカナと助詞のひらがなで書き分ける新しい日本語。</p>
-<div class="card"><div class="eyebrow">基準例文</div><div class="sample" id="main-example">ワタシわ リ́ンゴお タベ́ル。</div><p class="hint">意味：私はりんごを食べる。／音高：MMM・M・HM・M・MHM</p><button type="button" data-copy="main-example">例文をコピー</button></div>
-<div class="grid"><div class="card"><strong>音節</strong><div class="big">CCVCC</div><span class="hint">最小 V・最大 CCVCC</span></div><div class="card"><strong>母音</strong><div class="big">a i u e o</div><span class="hint">ウは /u/、ラ行は /ɾ/</span></div><div class="card"><strong>アクセント</strong><div class="big">M · H · L</div><span class="hint">中音・高音・低音</span></div></div></section>
-<section id="phonology"><h2>01. 音韻と音節構造</h2><p>1音節は <code>(C)(C)V(C)(C)</code>。音節頭と末尾にそれぞれ最大2子音を置ける。子音の組み合わせは原則自由だが、1音節の枠を超えない。語末子音と母音脱落により、現代日本語とは少し異なる響きを作る。</p>
-<div class="table-wrap"><table><thead><tr><th>対象</th><th>改革日本語</th><th>備考</th></tr></thead><tbody><tr><td>母音</td><td>/a i u e o/</td><td>ウを円唇後舌母音 /u/ に統一</td></tr><tr><td>シ</td><td>/ʃi/</td><td>/ɕ/ を廃止</td></tr><tr><td>チ</td><td>/tʃi/</td><td>/tɕ/ を廃止</td></tr><tr><td>ラ行</td><td>/ɾ/</td><td>弾き音を維持</td></tr><tr><td>語順・活用</td><td>原則、現代日本語に準拠</td><td>旧「日本語2045」の語尾全廃案は引き継がない</td></tr></tbody></table></div>
-<div class="card"><strong>母音脱落の代表例（暫定）</strong><p>スキ → <b>ㇲキ</b> ／ クルマ → <b>ㇰルマ</b> ／ サクラ → <b>サㇰラ</b> ／ デス → <b>デㇲ</b> ／ マス → <b>マㇲ</b></p><p class="note">これらは音高が未登録の語形例。すべての語に適用する脱落条件はまだ検討中。</p></div></section>
-<section id="script"><h2>02. カタカナと拡張捨て仮名</h2><p><strong>語彙・活用語尾はカタカナ、助詞だけひらがな。</strong> 漢字は廃止。助詞「は・を・へ」は音に合わせて「わ・お・え」と綴る。歴史的仮名遣いは使用しない。</p>
-<div class="table-wrap"><table><thead><tr><th>独立子音</th><th>表記案</th><th>独立子音</th><th>表記案</th></tr></thead><tbody>
-<tr><td>k</td><td>ㇰ</td><td>g</td><td>ㇰ゙</td></tr><tr><td>s</td><td>ㇲ</td><td>z</td><td>ㇲ゙</td></tr><tr><td>ʃ</td><td>ㇱ</td><td>ʒ</td><td>ㇱ゙</td></tr><tr><td>t</td><td>ㇳ</td><td>d</td><td>ㇳ゙</td></tr><tr><td>n</td><td>ㇴ</td><td>m</td><td>ㇺ</td></tr><tr><td>h</td><td>ㇵ</td><td>f</td><td>ㇷ</td></tr><tr><td>p</td><td>ㇷ゚</td><td>b</td><td>ㇷ゙</td></tr><tr><td>ɾ</td><td>ㇽ</td><td>w</td><td>ゥ</td></tr><tr><td>j</td><td>ィ</td><td>tʃ</td><td>ㇳㇱ</td></tr>
-</tbody></table></div><p class="note">アイヌ語に使われる小書きカタカナを出発点とし、濁点などを組み合わせる独自拡張案。/h/ の「ㇵ」などは別の小書き文字の転用であり、Unicodeで単独の新字を定義したわけではない。フォント上の表示は環境により異なる。</p>
-<div class="card"><strong>音節境界</strong><p>通常は後続音節の頭に可能な範囲で子音を割り当てる。必要なときは <code>・</code> で明示する。例：<b>サㇰラ</b> は /sa.kɾa/、<b>サㇰ・ラ</b> は /sak.ɾa/。</p><p class="note">破擦音 /tʃ/ など複数字で1音素を表す場合、音節の子音枠は1つとして数える。</p></div></section>
-<section id="tone"><h2>03. 三音高アクセント</h2><p>普通（M）・高音（H）・低音（L）の3種類を音節ごとに割り当て、正式な綴りでは高音と低音の記号を必ず書く。これは現代日本語の高低アクセントをそのまま写したものではなく、新たな語彙上の音高体系。</p>
-<div class="tone"><div><div class="big">ア</div><strong>M 普通</strong><div class="hint">記号なし</div></div><div><div class="big">ア́</div><strong>H 高音</strong><div class="hint">結合記号 U+0301</div></div><div><div class="big">ア̀</div><strong>L 低音</strong><div class="hint">結合記号 U+0300</div></div></div>
-<p>記号は音節の母音を含むカタカナに置き、独立子音の捨て仮名には置かない。例：<b>ㇰル́マ̀</b>（HMではなく、2音節の H–L は禁止のため、この形は配列規則上の非標準例）。規則に合う例は <b>ㇰル́マ</b>（HM）・<b>ㇰル̀マ</b>（LM）。</p>
-<div class="card"><strong>音高配列の規則</strong><p>HまたはLの後に同じ語の次音節が続くなら、次は必ずM：</p><p><code>H → M</code>　<code>L → M</code></p><p>2音節語で使える配列：<b>MM / MH / ML / HM / LM</b>。HH・HL・LH・LLは不可。語頭L、語末H/Lは認める。長い語では HMLMMH のような配列も許される。</p></div>
-<p>久留米周辺の自然な抑揚を第一の参考とし、判断できない場合は関西のアクセントを補助的に参考にする。辞書に登録する語アクセントと、疑問文などの文全体の抑揚は区別する。</p></section>
-<section id="lexicon"><h2>04. 同音異義語と辞書</h2><p>漢字がなくても区別できるよう、音高・語末子音・音節数の違いを利用する。同音異義語の変更は一律の自動変換にせず、辞書で語義別に定める。</p>
-<div class="table-wrap"><table><thead><tr><th>意味（現代日本語）</th><th>改革表記案</th><th>区別方法</th></tr></thead><tbody><tr><td>橋</td><td>ハシ</td><td>MM</td></tr><tr><td>箸</td><td>ハ́シ</td><td>HM</td></tr><tr><td>端</td><td>ハㇱ</td><td>語末子音で区別</td></tr><tr><td>雨 / 飴</td><td>アメ / アㇺ</td><td>暫定語形</td></tr><tr><td>紙 / 神</td><td>カミ / カㇺ</td><td>暫定語形</td></tr></tbody></table></div><p class="note">辞書例は案。音高の最終割当が未決定の語は、正式な語彙として確定していない。</p></section>
-<section id="examples"><h2>05. 例文と読み比べ</h2>
-<div class="card"><div class="hint">アクセントを確認した基準例</div><div class="sample">ワタシわ リ́ンゴお タベ́ル。</div><p>意味：私はりんごを食べる。<br>「リ́ンゴ」＝HM、「タベ́ル」＝MHM。</p></div>
-<div class="card"><div class="hint">発音例を元にした検証用の試案</div><div class="sample">コンニ́チワ̀、ワタシわ ネム̀イ デㇲ。</div><p class="note">意味：こんにちは、私は眠いです。語境界とアクセントの辞書登録は未確定。</p></div>
-<div class="card"><div class="hint">英語 strike の借用案</div><div class="sample">ㇲトゥライㇰ</div><p>3子音の語頭を避ける表記案。厳密な音節分割とアクセントはまだ調整中。</p></div></section>
-<section id="status"><h2>06. 策定状況</h2><div class="grid"><div class="card"><h3>決定済み</h3><p>CCVCC、/u/・/ʃ/・/tʃ/・/ɾ/、漢字廃止、助詞だけひらがな、拡張捨て仮名、三音高体系、H/Lの次はM。</p></div><div class="card"><h3>未確定</h3><p>母音脱落の完全な優先順位、外来語の音節化、同音異義語辞書、長母音・促音の細部、Unicodeとフォントの互換性。</p></div></div><p>この資料は新しい改革日本語の設計仕様。旧「日本語2045」にあった助詞全廃・動詞語尾全廃・SK等の設定は、新仕様としては採用していない。</p></section>
-</main><footer>EC2045 · 改革日本語 Ver.3.2 · 仕様案</footer>
-<script>document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{const source=document.getElementById(button.dataset.copy);try{await navigator.clipboard.writeText(source.textContent);button.textContent='コピーしました';}catch{button.textContent='コピーできませんでした';}}));</script>
-</body></html>
+<section id="concept">
+<div class="eyebrow">TOREKI JAPANESE / ORTHOGRAPHY & PHONOLOGY</div>
+<h1>東暦日本語</h1>
+<p class="lead">現代日本語との連続性を保ちつつ、東暦の言語環境に合わせて文字・音韻・表記を再設計する日本語。基本文法と語彙は現代日本語を土台とし、自然な言語変化や若者言葉も取り入れる。</p>
+<div class="panel">
+<h3>基本方針</h3>
+<ul>
+<li>漢字を廃止し、ひらがなとラテン文字を主要な表記にする。</li>
+<li>文法は原則として現代日本語を引き継ぐ。</li>
+<li>助詞はラテン文字の小文字で表記し、助詞を境界として分かち書きする。</li>
+<li>外来語は東暦日本語の発音に適応させた綴りを使い、ラテン文字の大文字で表記する。</li>
+<li>現代日本語話者が見ても、できるだけ意味や文の構造を理解できる体系を目指す。</li>
+</ul>
+</div>
+<div class="panel">
+<div class="eyebrow">表記例</div>
+<div class="sample">わたし wa Geem wo する。</div>
+<p class="muted">「私はゲームをする。」助詞は小文字のラテン文字、外来語は発音に合わせた大文字始まりの綴りで表す。</p>
+</div>
+</section>
+
+<section id="script">
+<h2>01. 文字体系</h2>
+<div class="grid">
+<div class="panel"><h3>ひらがな</h3><p>日本語固有の語や活用などを表す基本文字。通常のひらがなに加え、独自の字形・記号を持つ文字もひらがなの体系に含める。</p></div>
+<div class="panel"><h3>ラテン文字</h3><p>助詞、外来語表記、音韻を示すために使う。助詞は小文字、外来語は大文字で書き分ける。</p></div>
+<div class="panel"><h3>使用しない文字</h3><p>漢字は使用しない。カタカナも独立した表記体系としては使用しない。ただし一部のカタカナに似た字形は、東暦日本語独自のひらがなとして扱う。</p></div>
+</div>
+<h3>r と l の区別</h3>
+<p>東暦日本語では /r/ と /l/ を区別する。字形も区別し、ら行の通常字形を r 系、カタカナに似た別字形を l 系のひらがなとして扱う。</p>
+<div class="pair">
+<div><div class="big">ら り る れ ろ</div><strong>r 系</strong><div class="muted">ra ri ru re ro</div></div>
+<div><div class="big">ラ リ ル レ ロ</div><strong>l 系</strong><div class="muted">la li lu le lo — 独立したひらがな字形</div></div>
+</div>
+<p class="note">右側の字形は見た目がカタカナに似ているが、東暦日本語の分類ではカタカナではなく、ひらがなの一種である。</p>
+</section>
+
+<section id="vowels">
+<h2>02. 母音</h2>
+<p>母音音素は5母音に曖昧母音 /ə/ を加えた6種類。</p>
+<div class="grid">
+<div class="panel"><div class="big">a</div><div>/a/</div></div>
+<div class="panel"><div class="big">i</div><div>/i/</div></div>
+<div class="panel"><div class="big">u</div><div>/u/</div></div>
+<div class="panel"><div class="big">e</div><div>/e/</div></div>
+<div class="panel"><div class="big">o</div><div>/o/</div></div>
+<div class="panel"><div class="big">ə</div><div>/ə/ 曖昧母音</div><div class="muted">英語 about の語頭母音に近い音。</div></div>
+</div>
+<h3>長母音</h3>
+<p>長母音は同じ母音を2つ重ねて表す。</p>
+<p><code>aa ii uu ee oo əə</code></p>
+<h3>曖昧母音の表記</h3>
+<p>/ə/ は通常の a・i・u・e・o と区別する独立した母音音素。ひらがな表記では、母音を含む文字に専用の結合記号を付けて表す。これはアクセント記号ではなく、母音の種類を示す正書法上の記号である。</p>
+<div class="table-wrap"><table><thead><tr><th>入力例</th><th>表記例</th><th>読み・意味</th></tr></thead><tbody>
+<tr><td><code>qa</code></td><td class="sample">あ́</td><td>/ə/ を表す例</td></tr>
+<tr><td><code>kq</code></td><td class="sample">か̀</td><td>/kə/。通常の「か」とは別音節</td></tr>
+<tr><td><code>sq</code></td><td class="sample">さ̀</td><td>/sə/</td></tr>
+</tbody></table></div>
+<div class="panel"><strong>重要：</strong> <span class="sample">か</span> と <span class="sample">か̀</span> は別の文字列・別の音節である。<code>か</code> は /ka/、<code>か̀</code> は /kə/。結合記号をアクセントとして解釈してはならない。</div>
+<p class="note">曖昧母音を示す記号の字形・付与規則は、ここに示した入力例を基準とする。すべての仮名への展開規則やUnicode正規化・フォント対応の詳細は今後の実装課題。</p>
+<h3>入力</h3>
+<p>曖昧母音 /ə/ の入力には、日本語キーボードの <code>q</code> キー位置を割り当てる。</p>
+</section>
+
+<section id="consonants">
+<h2>03. 子音・発音</h2>
+<div class="table-wrap"><table><thead><tr><th>表記・入力</th><th>音声表記</th><th>説明</th></tr></thead><tbody>
+<tr><td><code>sh</code></td><td>/ʃ/</td><td>無声後部歯茎摩擦音。</td></tr>
+<tr><td><code>chi</code></td><td>/tʃi/</td><td>「ち」に対応する音。</td></tr>
+<tr><td><code>si</code></td><td>/si/</td><td>「し」とは別の音。</td></tr>
+<tr><td><code>shi</code></td><td>/ʃi/</td><td>「シ」に相当する音。si と区別する。</td></tr>
+<tr><td>ん</td><td>/n/</td><td>常に英語の n と同じ /n/。後続音による /m/・/ŋ/ などへの変化を行わない。</td></tr>
+<tr><td>ら行</td><td>/r/ 系</td><td>l 系の字形・音と区別する。</td></tr>
+</tbody></table></div>
+<p class="note">ここに記載したものは明示的に定義された対立・読み方。その他の子音の全音素表や異音規則は、追加定義に従って拡張する。</p>
+</section>
+
+<section id="syllable">
+<h2>04. 音節構造</h2>
+<p>ひらがな表記の基本構造は <code>(C)(Q)V(N)</code>。現代日本語と同様の音節・拍の仕組みを土台とし、促音や拗音なども扱う。</p>
+<div class="grid">
+<div class="panel"><h3>C — 子音</h3><p>音節の頭に置く子音。</p></div>
+<div class="panel"><h3>Q — 特殊要素</h3><p>「っ」や「きゃ・ぎゅ」など、現代日本語の促音・拗音に相当する要素を含む。</p></div>
+<div class="panel"><h3>V — 母音</h3><p>6種類の母音のいずれか。</p></div>
+<div class="panel"><h3>N — 撥音</h3><p>「ん」。音価は常に /n/。</p></div>
+</div>
+<p>促音「っ」や拗音「きゃ・ぎゃ」など、基本的な扱いはおおむね現代日本語と同じとする。</p>
+<h3>外来語の音節適応</h3>
+<p>外来語の音節構造は原語のまま持ち込まず、東暦日本語で発音しやすい形に適応させる。子音連続などが許容範囲を超える場合は、母音を補って分割する。</p>
+<div class="panel"><div class="sample">strike → suturaik</div><p class="muted">音節の区切り方の例：su / tu / raik。原綴りをそのまま使うのではなく、東暦日本語の発音に合わせた綴りにする。</p></div>
+</section>
+
+<section id="writing">
+<h2>05. 表記・分かち書き</h2>
+<h3>助詞</h3>
+<p>助詞はアルファベット小文字で表記し、前後の語から分かち書きする。</p>
+<div class="panel"><div class="sample">わたし wa げーむ wo する。</div><p class="muted">「わたしはゲームをする。」の構造を示す例。</p></div>
+<p>助詞の表記は小文字のラテン文字を用いる。例：<code>wa</code>、<code>wo</code>、<code>to</code>。</p>
+<h3>外来語</h3>
+<p>外来語は東暦日本語の発音に適応させた綴りを使い、アルファベット大文字で始める。原語の綴りをそのまま転写するのではなく、発音と音節構造に合わせて書く。</p>
+<div class="panel"><div class="sample">わたし wa Geem wo する。</div><p class="muted">Geem は「ゲーム」の外来語表記例。</p></div>
+<h3>分かち書き</h3>
+<p>助詞を境界として語を分ける。語の内部はひとまとまりにし、助詞は独立した小文字ラテン文字として置く。句読点などの細部は、読みやすさと現代日本語との互換性を考慮して定める。</p>
+<h3>仮名の区別</h3>
+<p><span class="sample">を</span> と <span class="sample">お</span>、<span class="sample">え</span> と <span class="sample">ゑ</span> はそれぞれ区別して使う。同じものとして統合しない。具体的な音価・語ごとの使い分けは個別の正書法規則に従う。</p>
+</section>
+
+<section id="examples">
+<h2>06. 表記例</h2>
+<div class="panel"><h3>基本文</h3><div class="sample">わたし wa Geem wo する。</div><p>私はゲームをする。</p></div>
+<div class="panel"><h3>笑いの表現</h3><div class="sample">はは wa ははは to わらった。</div><p>母は「ははは」と笑った。</p></div>
+<div class="panel"><h3>発音の対比</h3><div class="sample">si ／ shi ／ chi</div><p><code>si</code> は /si/、<code>shi</code> は /ʃi/、<code>chi</code> は /tʃi/。それぞれ別の音として扱う。</p></div>
+</section>
+
+<section id="status">
+<h2>07. 仕様の扱い</h2>
+<div class="panel"><h3>この仕様書で定義していること</h3>
+<ul>
+<li>漢字を使わず、ひらがなとラテン文字を中心にする。</li>
+<li>助詞は小文字ラテン文字で表し、助詞を境界に分かち書きする。</li>
+<li>外来語は発音に適応した大文字始まりの綴りにする。</li>
+<li>母音は a・i・u・e・o・ə の6種類。長母音は同じ母音を重ねる。</li>
+<li>r と l を区別し、l 系の字形もひらがなの一種として扱う。</li>
+<li>sh・chi・si・shi の読み分け、および「ん」=/n/ を定義する。</li>
+<li>ひらがなの基本構造を (C)(Q)V(N) とする。</li>
+<li>「を／お」「え／ゑ」を区別する。</li>
+</ul></div>
+<div class="panel"><h3>今後の詳細化が必要なこと</h3>
+<ul>
+<li>全子音の音素一覧と、各音素に対応する入力・仮名表。</li>
+<li>曖昧母音記号の全仮名への付与規則、Unicode正規化、フォント・IME実装。</li>
+<li>「を／お」「え／ゑ」の音声上の対立と語彙ごとの使い分け。</li>
+<li>外来語の音節化・母音挿入の完全な規則。</li>
+<li>助詞一覧、句読点、数字、固有名詞などの細則。</li>
+</ul></div>
+<p class="note">このページは東暦日本語の現在定義されている仕様を整理したもの。未定義の項目を推測で確定せず、今後の決定に合わせて更新する。</p>
+</section>
+</main>
+<footer>EC2045 · 東暦日本語 · 仕様書</footer>
+</body>
+</html>
