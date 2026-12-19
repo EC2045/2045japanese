@@ -3,167 +3,1543 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="東暦日本語の文字・音韻・表記規則。現代日本語との連続性を保ちながら、ひらがなとラテン文字を用いる表記体系。">
-<title>東暦日本語 — 文字・音韻・表記</title>
+<meta name="description" content="東暦日本語（Toreki Japanese）の仕様紹介、インタラクティブIME、作品例「ももたろう」を収録した公式ガイド。">
+<title>東暦日本語 — 仕様書・IME・ももたろう</title>
 <style>
-:root{color-scheme:light dark;--bg:#f6f7f9;--panel:#fff;--fg:#202630;--muted:#657080;--line:#dce1e8;--accent:#376b91;--soft:#eaf1f6}
-@media(prefers-color-scheme:dark){:root{--bg:#111820;--panel:#1b2631;--fg:#edf2f7;--muted:#b2bfcb;--line:#354452;--accent:#91c9ef;--soft:#263947}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.85}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
-header>div{max-width:980px;margin:auto;padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-nav{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.88rem}a{color:var(--accent)}main{max-width:980px;margin:auto;padding:2.4rem 1rem 5rem}
-h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.2;margin:.3rem 0 1rem;letter-spacing:.02em}h2{font-size:1.55rem;margin:3.2rem 0 1rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}h3{font-size:1.08rem;margin:.2rem 0 .5rem}
-p{max-width:78ch;margin:.6rem 0 1rem}.eyebrow{color:var(--accent);font-weight:750;letter-spacing:.13em;font-size:.82rem}.lead{font-size:1.08rem;color:var(--muted);max-width:70ch}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:1.1rem 1.3rem;margin:1rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}.grid .panel{margin:0}
-.sample{font-size:clamp(1.25rem,3.5vw,1.8rem);font-weight:700;line-height:2;overflow-wrap:anywhere}.muted,.note{color:var(--muted);font-size:.9rem}
-code{background:var(--soft);padding:.12rem .35rem;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-table{border-collapse:collapse;width:100%;background:var(--panel)}th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft)}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem}.pair>div{padding:.8rem;background:var(--soft);border-radius:10px}
-.big{font-size:1.6rem;font-weight:750}.tag{display:inline-block;border-radius:99px;background:var(--soft);color:var(--accent);padding:.12rem .6rem;font-size:.8rem}
-footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:2rem 1rem;font-size:.85rem}
+:root{
+  color-scheme:light dark;
+  --bg:#f4f6f9;
+  --panel:#ffffff;
+  --fg:#1d2430;
+  --muted:#5c6878;
+  --line:#d8dfe8;
+  --accent:#2f6690;
+  --accent-hover:#245173;
+  --soft:#e8f0f6;
+  --badge-particle-bg:#e3f0fb;
+  --badge-particle-fg:#1d5a8a;
+  --badge-loan-bg:#fdebd0;
+  --badge-loan-fg:#9a5400;
+  --badge-new-bg:#e6f6ec;
+  --badge-new-fg:#1d6b3c;
+  --badge-ortho-bg:#f3e8ff;
+  --badge-ortho-fg:#6b21a8;
+  --shadow:0 4px 20px rgba(29,36,48,0.06);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0f161e;
+    --panel:#18232f;
+    --fg:#edf2f7;
+    --muted:#a6b4c4;
+    --line:#2e3e4f;
+    --accent:#7cc0ef;
+    --accent-hover:#9ad0f5;
+    --soft:#223344;
+    --badge-particle-bg:#1c364d;
+    --badge-particle-fg:#91cbff;
+    --badge-loan-bg:#422c12;
+    --badge-loan-fg:#ffc980;
+    --badge-new-bg:#163826;
+    --badge-new-fg:#86e5ad;
+    --badge-ortho-bg:#331e4a;
+    --badge-ortho-fg:#d8b4fe;
+    --shadow:0 6px 24px rgba(0,0,0,0.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  line-height:1.8;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(8px);
+}
+.header-inner{
+  max-width:1020px;
+  margin:auto;
+  padding:.7rem 1rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.8rem;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  font-weight:800;
+  font-size:1.02rem;
+  letter-spacing:.01em;
+}
+nav{
+  display:flex;
+  gap:.2rem;
+  flex-wrap:wrap;
+  align-items:center;
+}
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.86rem;
+  font-weight:600;
+  padding:.3rem .6rem;
+  border-radius:8px;
+  transition:background .15s,color .15s;
+}
+nav a:hover{
+  background:var(--soft);
+  color:var(--accent);
+}
+main{
+  max-width:1020px;
+  margin:auto;
+  padding:2.2rem 1rem 5rem;
+}
+h1{
+  font-size:clamp(2.3rem,6.5vw,4rem);
+  line-height:1.18;
+  margin:.25rem 0 .8rem;
+  letter-spacing:.02em;
+}
+h2{
+  font-size:1.48rem;
+  margin:3.2rem 0 1rem;
+  border-bottom:1px solid var(--line);
+  padding-bottom:.45rem;
+  display:flex;
+  align-items:baseline;
+  gap:.5rem;
+}
+h2 .sec-num{
+  color:var(--accent);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:1.1rem;
+}
+h3{font-size:1.05rem;margin:.15rem 0 .45rem}
+p{max-width:78ch;margin:.5rem 0 .9rem}
+.eyebrow{
+  color:var(--accent);
+  font-weight:800;
+  letter-spacing:.12em;
+  font-size:.78rem;
+  text-transform:uppercase;
+}
+.lead{
+  font-size:1.06rem;
+  color:var(--muted);
+  max-width:70ch;
+}
+.hero-actions{
+  display:flex;
+  gap:.7rem;
+  flex-wrap:wrap;
+  margin:1.2rem 0 1.4rem;
+}
+.btn{
+  appearance:none;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--fg);
+  padding:.52rem .95rem;
+  border-radius:10px;
+  font-size:.9rem;
+  font-weight:650;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  transition:transform .1s,background .15s,border-color .15s;
+}
+.btn:hover{background:var(--soft);border-color:var(--accent)}
+.btn:active{transform:scale(.98)}
+.btn-primary{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+@media(prefers-color-scheme:dark){
+  .btn-primary{color:#0b131c}
+}
+.btn-primary:hover{
+  background:var(--accent-hover);
+  border-color:var(--accent-hover);
+  color:#fff;
+}
+@media(prefers-color-scheme:dark){
+  .btn-primary:hover{color:#0b131c}
+}
+.btn-sm{padding:.3rem .62rem;font-size:.82rem;border-radius:8px}
+.btn-xs{padding:.22rem .5rem;font-size:.78rem;border-radius:7px}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:1.15rem 1.3rem;
+  margin:1rem 0;
+  box-shadow:var(--shadow);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:.9rem;
+}
+.grid .panel{margin:0;box-shadow:none}
+.sample{
+  font-size:clamp(1.25rem,3.4vw,1.75rem);
+  font-weight:750;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+.muted,.note{color:var(--muted);font-size:.88rem}
+code{
+  background:var(--soft);
+  padding:.1rem .35rem;
+  border-radius:5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.9em;
+}
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  margin:.9rem 0;
+}
+table{border-collapse:collapse;width:100%}
+th,td{
+  text-align:left;
+  padding:.62rem .8rem;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+  font-size:.93rem;
+}
+tr:last-child td{border-bottom:none}
+th{background:var(--soft);font-weight:700}
+.pair{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:.75rem;
+  margin:.8rem 0;
+}
+.pair>div{
+  padding:.85rem 1rem;
+  background:var(--soft);
+  border-radius:12px;
+}
+.big{font-size:1.55rem;font-weight:800;letter-spacing:.04em}
+.tag{
+  display:inline-block;
+  border-radius:99px;
+  background:var(--soft);
+  color:var(--accent);
+  padding:.1rem .55rem;
+  font-size:.76rem;
+  font-weight:700;
+}
+
+/* Badges for Momotaro highlight */
+.hl-particle{
+  background:var(--badge-particle-bg);
+  color:var(--badge-particle-fg);
+  padding:0 .22rem;
+  border-radius:5px;
+  font-weight:650;
+}
+.hl-loan{
+  background:var(--badge-loan-bg);
+  color:var(--badge-loan-fg);
+  padding:0 .24rem;
+  border-radius:5px;
+  font-weight:700;
+}
+.hl-new{
+  background:var(--badge-new-bg);
+  color:var(--badge-new-fg);
+  padding:0 .22rem;
+  border-radius:5px;
+  font-weight:700;
+}
+.hl-ortho{
+  background:var(--badge-ortho-bg);
+  color:var(--badge-ortho-fg);
+  padding:0 .14rem;
+  border-radius:4px;
+  font-weight:700;
+}
+
+/* IME Section */
+.ime-shell{
+  border:2px solid var(--accent);
+  padding:1.2rem;
+  border-radius:18px;
+  background:var(--panel);
+  box-shadow:var(--shadow);
+}
+.ime-status-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+  flex-wrap:wrap;
+  margin-bottom:.75rem;
+}
+.mode-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  padding:.25rem .7rem;
+  border-radius:99px;
+  font-size:.82rem;
+  font-weight:750;
+  background:var(--soft);
+  color:var(--accent);
+}
+.mode-pill.loan-active{
+  background:var(--badge-loan-bg);
+  color:var(--badge-loan-fg);
+}
+.ime-textarea{
+  width:100%;
+  min-height:132px;
+  padding:.9rem 1rem;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--fg);
+  font-size:1.18rem;
+  line-height:1.85;
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  resize:vertical;
+  outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.ime-textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(47,102,144,0.16);
+}
+.ime-compose-row{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  flex-wrap:wrap;
+  margin:.65rem 0;
+  padding:.5rem .75rem;
+  border-radius:10px;
+  background:var(--soft);
+  font-size:.9rem;
+}
+.buf-val{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-weight:750;
+  color:var(--accent);
+  background:var(--panel);
+  padding:.08rem .45rem;
+  border-radius:6px;
+  min-width:2.4rem;
+  text-align:center;
+}
+.cand-bar{
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  flex-wrap:wrap;
+  min-height:2.2rem;
+}
+.cand-chip{
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--fg);
+  padding:.22rem .65rem;
+  border-radius:8px;
+  font-size:.9rem;
+  font-weight:650;
+  cursor:pointer;
+}
+.cand-chip:hover{
+  border-color:var(--accent);
+  background:var(--soft);
+}
+.cand-chip small{
+  color:var(--muted);
+  font-weight:500;
+  margin-left:.25rem;
+}
+.ime-pad{
+  display:flex;
+  flex-direction:column;
+  gap:.5rem;
+  margin-top:.85rem;
+  padding-top:.85rem;
+  border-top:1px solid var(--line);
+}
+.pad-group{
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  flex-wrap:wrap;
+}
+.pad-label{
+  font-size:.76rem;
+  font-weight:750;
+  color:var(--muted);
+  min-width:5.4rem;
+}
+.toggle-label{
+  display:inline-flex;
+  align-items:center;
+  gap:.38rem;
+  font-size:.84rem;
+  font-weight:600;
+  cursor:pointer;
+  color:var(--fg);
+  user-select:none;
+}
+.ime-actions{
+  display:flex;
+  gap:.45rem;
+  flex-wrap:wrap;
+  margin-top:.75rem;
+}
+.toast{
+  position:fixed;
+  bottom:1.2rem;
+  right:1.2rem;
+  background:var(--fg);
+  color:var(--bg);
+  padding:.55rem 1rem;
+  border-radius:10px;
+  font-size:.86rem;
+  font-weight:650;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(8px);
+  transition:opacity .2s,transform .2s;
+  z-index:50;
+}
+.toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Momotaro Story */
+.story-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.8rem;
+  flex-wrap:wrap;
+  margin-bottom:.8rem;
+}
+.legend{
+  display:flex;
+  gap:.45rem;
+  flex-wrap:wrap;
+  font-size:.78rem;
+}
+.story-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.7rem;
+}
+.story-block{
+  padding:.8rem 1rem;
+  border-radius:12px;
+  background:var(--bg);
+  border:1px solid var(--line);
+}
+.story-toreki{
+  font-size:1.12rem;
+  line-height:1.95;
+  font-weight:500;
+}
+.story-ja{
+  margin-top:.35rem;
+  padding-top:.35rem;
+  border-top:1px dashed var(--line);
+  color:var(--muted);
+  font-size:.88rem;
+}
+.hide-ja .story-ja{display:none}
+.no-hl .hl-particle,
+.no-hl .hl-loan,
+.no-hl .hl-new,
+.no-hl .hl-ortho{
+  background:transparent;
+  color:inherit;
+  padding:0;
+  font-weight:inherit;
+}
+
+.preset-row{
+  display:flex;
+  gap:.4rem;
+  flex-wrap:wrap;
+  margin-top:.55rem;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+  padding:2rem 1rem;
+  font-size:.84rem;
+}
+@media(max-width:600px){
+  .pad-label{min-width:100%}
+  h2{font-size:1.3rem}
+}
 </style>
 </head>
 <body>
-<header><div><strong>東暦日本語 <span class="tag">仕様書</span></strong><nav><a href="#concept">概要</a><a href="#script">文字</a><a href="#vowels">母音</a><a href="#consonants">子音</a><a href="#syllable">音節</a><a href="#writing">表記</a><a href="#examples">例</a></nav></div></header>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">東暦日本語 <span class="tag">EC2045</span></div>
+    <nav>
+      <a href="#concept">概要</a>
+      <a href="#script">文字</a>
+      <a href="#vowels">母音・子音</a>
+      <a href="#grammar">新語・文法</a>
+      <a href="#ime">IME体験</a>
+      <a href="#momotaro">ももたろう</a>
+      <a href="#status">策定状況</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-<section id="concept">
-<div class="eyebrow">TOREKI JAPANESE / ORTHOGRAPHY & PHONOLOGY</div>
-<h1>東暦日本語</h1>
-<p class="lead">現代日本語との連続性を保ちつつ、東暦の言語環境に合わせて文字・音韻・表記を再設計する日本語。基本文法と語彙は現代日本語を土台とし、自然な言語変化や若者言葉も取り入れる。</p>
-<div class="panel">
-<h3>基本方針</h3>
-<ul>
-<li>漢字を廃止し、ひらがなとラテン文字を主要な表記にする。</li>
-<li>文法は原則として現代日本語を引き継ぐ。</li>
-<li>助詞はラテン文字の小文字で表記し、助詞を境界として分かち書きする。</li>
-<li>外来語は東暦日本語の発音に適応させた綴りを使い、ラテン文字の大文字で表記する。</li>
-<li>現代日本語話者が見ても、できるだけ意味や文の構造を理解できる体系を目指す。</li>
-</ul>
-</div>
-<div class="panel">
-<div class="eyebrow">表記例</div>
-<div class="sample">わたし wa Geem wo する。</div>
-<p class="muted">「私はゲームをする。」助詞は小文字のラテン文字、外来語は発音に合わせた大文字始まりの綴りで表す。</p>
-</div>
-</section>
+  <section id="concept">
+    <div class="eyebrow">TOREKI JAPANESE / ORTHOGRAPHY &amp; PHONOLOGY</div>
+    <h1>東暦日本語</h1>
+    <p class="lead">現代日本語との連続性を保ちつつ、東暦の言語環境に合わせて文字・音韻・表記を再設計する日本語。若者言葉が標準語として定着し、漢字を使わず「ひらがな＋ラテン文字」で書き分ける。</p>
 
-<section id="script">
-<h2>01. 文字体系</h2>
-<div class="grid">
-<div class="panel"><h3>ひらがな</h3><p>日本語固有の語や活用などを表す基本文字。通常のひらがなに加え、独自の字形・記号を持つ文字もひらがなの体系に含める。</p></div>
-<div class="panel"><h3>ラテン文字</h3><p>助詞、外来語表記、音韻を示すために使う。助詞は小文字、外来語は大文字で書き分ける。</p></div>
-<div class="panel"><h3>使用しない文字</h3><p>漢字は使用しない。カタカナも独立した表記体系としては使用しない。ただし一部のカタカナに似た字形は、東暦日本語独自のひらがなとして扱う。</p></div>
-</div>
-<h3>r と l の区別</h3>
-<p>東暦日本語では /r/ と /l/ を区別する。字形も区別し、ら行の通常字形を r 系、カタカナに似た別字形を l 系のひらがなとして扱う。</p>
-<div class="pair">
-<div><div class="big">ら り る れ ろ</div><strong>r 系</strong><div class="muted">ra ri ru re ro</div></div>
-<div><div class="big">ラ リ ル レ ロ</div><strong>l 系</strong><div class="muted">la li lu le lo — 独立したひらがな字形</div></div>
-</div>
-<p class="note">右側の字形は見た目がカタカナに似ているが、東暦日本語の分類ではカタカナではなく、ひらがなの一種である。</p>
-</section>
+    <div class="hero-actions">
+      <a href="#ime" class="btn btn-primary">東暦IMEで打ってみる</a>
+      <a href="#momotaro" class="btn">ももたろうを読む</a>
+    </div>
 
-<section id="vowels">
-<h2>02. 母音</h2>
-<p>母音音素は5母音に曖昧母音 /ə/ を加えた6種類。</p>
-<div class="grid">
-<div class="panel"><div class="big">a</div><div>/a/</div></div>
-<div class="panel"><div class="big">i</div><div>/i/</div></div>
-<div class="panel"><div class="big">u</div><div>/u/</div></div>
-<div class="panel"><div class="big">e</div><div>/e/</div></div>
-<div class="panel"><div class="big">o</div><div>/o/</div></div>
-<div class="panel"><div class="big">ə</div><div>/ə/ 曖昧母音</div><div class="muted">英語 about の語頭母音に近い音。</div></div>
-</div>
-<h3>長母音</h3>
-<p>長母音は同じ母音を2つ重ねて表す。</p>
-<p><code>aa ii uu ee oo əə</code></p>
-<h3>曖昧母音の表記</h3>
-<p>/ə/ は通常の a・i・u・e・o と区別する独立した母音音素。ひらがな表記では、母音を含む文字に専用の結合記号を付けて表す。これはアクセント記号ではなく、母音の種類を示す正書法上の記号である。</p>
-<div class="table-wrap"><table><thead><tr><th>入力例</th><th>表記例</th><th>読み・意味</th></tr></thead><tbody>
-<tr><td><code>qa</code></td><td class="sample">あ́</td><td>/ə/ を表す例</td></tr>
-<tr><td><code>kq</code></td><td class="sample">か̀</td><td>/kə/。通常の「か」とは別音節</td></tr>
-<tr><td><code>sq</code></td><td class="sample">さ̀</td><td>/sə/</td></tr>
-</tbody></table></div>
-<div class="panel"><strong>重要：</strong> <span class="sample">か</span> と <span class="sample">か̀</span> は別の文字列・別の音節である。<code>か</code> は /ka/、<code>か̀</code> は /kə/。結合記号をアクセントとして解釈してはならない。</div>
-<p class="note">曖昧母音を示す記号の字形・付与規則は、ここに示した入力例を基準とする。すべての仮名への展開規則やUnicode正規化・フォント対応の詳細は今後の実装課題。</p>
-<h3>入力</h3>
-<p>曖昧母音 /ə/ の入力には、日本語キーボードの <code>q</code> キー位置を割り当てる。</p>
-</section>
+    <div class="panel">
+      <h3>基本方針</h3>
+      <ul>
+        <li>漢字を廃止し、ひらがなとラテン文字を主要な表記にする。</li>
+        <li>文法は現代日本語を土台としつつ、口語・若者言葉や独自の活用変化（<code>のり</code> / <code>Keri</code>）を取り入れる。</li>
+        <li>助詞は<strong>ラテン文字の小文字</strong>で表記し、助詞を境界として分かち書きする。</li>
+        <li>外来語は東暦日本語の発音に適応させた綴りで、<strong>ラテン文字の大文字始まり</strong>で表記する。</li>
+        <li>現代日本語話者が見ても、できるだけ意味や文の構造を理解できる体系を目指す。</li>
+      </ul>
+    </div>
 
-<section id="consonants">
-<h2>03. 子音・発音</h2>
-<div class="table-wrap"><table><thead><tr><th>表記・入力</th><th>音声表記</th><th>説明</th></tr></thead><tbody>
-<tr><td><code>sh</code></td><td>/ʃ/</td><td>無声後部歯茎摩擦音。</td></tr>
-<tr><td><code>chi</code></td><td>/tʃi/</td><td>「ち」に対応する音。</td></tr>
-<tr><td><code>si</code></td><td>/si/</td><td>「し」とは別の音。</td></tr>
-<tr><td><code>shi</code></td><td>/ʃi/</td><td>「シ」に相当する音。si と区別する。</td></tr>
-<tr><td>ん</td><td>/n/</td><td>常に英語の n と同じ /n/。後続音による /m/・/ŋ/ などへの変化を行わない。</td></tr>
-<tr><td>ら行</td><td>/r/ 系</td><td>l 系の字形・音と区別する。</td></tr>
-</tbody></table></div>
-<p class="note">ここに記載したものは明示的に定義された対立・読み方。その他の子音の全音素表や異音規則は、追加定義に従って拡張する。</p>
-</section>
+    <div class="grid">
+      <div class="panel">
+        <div class="eyebrow">基本文</div>
+        <div class="sample">わい wa Geem wo する。</div>
+        <p class="muted">「私はゲームをする。」標準の一人称は <code>わい</code>。</p>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">同音異義語の区別</div>
+        <div class="sample">はし / はシ / は̀し</div>
+        <p class="muted">橋（<code>hasi</code>）／ 箸（<code>haʃi</code>）／ 端（<code>həsi</code>）</p>
+      </div>
+    </div>
+  </section>
 
-<section id="syllable">
-<h2>04. 音節構造</h2>
-<p>ひらがな表記の基本構造は <code>(C)(Q)V(N)</code>。現代日本語と同様の音節・拍の仕組みを土台とし、促音や拗音なども扱う。</p>
-<div class="grid">
-<div class="panel"><h3>C — 子音</h3><p>音節の頭に置く子音。</p></div>
-<div class="panel"><h3>Q — 特殊要素</h3><p>「っ」や「きゃ・ぎゅ」など、現代日本語の促音・拗音に相当する要素を含む。</p></div>
-<div class="panel"><h3>V — 母音</h3><p>6種類の母音のいずれか。</p></div>
-<div class="panel"><h3>N — 撥音</h3><p>「ん」。音価は常に /n/。</p></div>
-</div>
-<p>促音「っ」や拗音「きゃ・ぎゃ」など、基本的な扱いはおおむね現代日本語と同じとする。</p>
-<h3>外来語の音節適応</h3>
-<p>外来語の音節構造は原語のまま持ち込まず、東暦日本語で発音しやすい形に適応させる。子音連続などが許容範囲を超える場合は、母音を補って分割する。</p>
-<div class="panel"><div class="sample">strike → suturaik</div><p class="muted">音節の区切り方の例：su / tu / raik。原綴りをそのまま使うのではなく、東暦日本語の発音に合わせた綴りにする。</p></div>
-</section>
+  <section id="script">
+    <h2><span class="sec-num">01.</span>文字体系</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>ひらがな</h3>
+        <p>固有語や活用を表す基本文字。通常のひらがなに加え、<code>シ</code> や <code>ラ リ ル レ ロ</code> などカタカナ似の字形も、東暦日本語では「ひらがなの一種」として扱う。</p>
+      </div>
+      <div class="panel">
+        <h3>ラテン文字</h3>
+        <p>助詞・外来語・音韻対比に使用。助詞は<strong>小文字</strong>で分かち書き、外来語は<strong>大文字始まり</strong>で書き分ける。</p>
+      </div>
+      <div class="panel">
+        <h3>使用しない文字</h3>
+        <p>漢字は使用しない。カタカナも独立した表記体系としては使用しない。</p>
+      </div>
+    </div>
 
-<section id="writing">
-<h2>05. 表記・分かち書き</h2>
-<h3>助詞</h3>
-<p>助詞はアルファベット小文字で表記し、前後の語から分かち書きする。</p>
-<div class="panel"><div class="sample">わたし wa げーむ wo する。</div><p class="muted">「わたしはゲームをする。」の構造を示す例。</p></div>
-<p>助詞の表記は小文字のラテン文字を用いる。例：<code>wa</code>、<code>wo</code>、<code>to</code>。</p>
-<h3>外来語</h3>
-<p>外来語は東暦日本語の発音に適応させた綴りを使い、アルファベット大文字で始める。原語の綴りをそのまま転写するのではなく、発音と音節構造に合わせて書く。</p>
-<div class="panel"><div class="sample">わたし wa Geem wo する。</div><p class="muted">Geem は「ゲーム」の外来語表記例。</p></div>
-<h3>分かち書き</h3>
-<p>助詞を境界として語を分ける。語の内部はひとまとまりにし、助詞は独立した小文字ラテン文字として置く。句読点などの細部は、読みやすさと現代日本語との互換性を考慮して定める。</p>
-<h3>仮名の区別</h3>
-<p><span class="sample">を</span> と <span class="sample">お</span>、<span class="sample">え</span> と <span class="sample">ゑ</span> はそれぞれ区別して使う。同じものとして統合しない。具体的な音価・語ごとの使い分けは個別の正書法規則に従う。</p>
-</section>
+    <h3>r 系と l 系の区別</h3>
+    <p>東暦日本語では <code>/ɾ/</code>（弾き音）と <code>/l/</code>（英語の l と同じ歯茎側面接近音）を音素として区別する。</p>
+    <div class="pair">
+      <div>
+        <div class="big">ら り る れ ろ</div>
+        <strong>r 系 <code>/ɾ/</code> — 弾き音</strong>
+        <div class="muted">現代日本語の標準的なら行と同じ音（ra ri ru re ro）</div>
+      </div>
+      <div>
+        <div class="big">ラ リ ル レ ロ</div>
+        <strong>l 系 <code>/l/</code> — 英語の l</strong>
+        <div class="muted">舌先を歯茎につけ脇から息を出す音（la li lu le lo）</div>
+      </div>
+    </div>
 
-<section id="examples">
-<h2>06. 表記例</h2>
-<div class="panel"><h3>基本文</h3><div class="sample">わたし wa Geem wo する。</div><p>私はゲームをする。</p></div>
-<div class="panel"><h3>笑いの表現</h3><div class="sample">はは wa ははは to わらった。</div><p>母は「ははは」と笑った。</p></div>
-<div class="panel"><h3>発音の対比</h3><div class="sample">si ／ shi ／ chi</div><p><code>si</code> は /si/、<code>shi</code> は /ʃi/、<code>chi</code> は /tʃi/。それぞれ別の音として扱う。</p></div>
-</section>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>意味</th><th>表記</th><th>読み（目安）</th><th>区別ポイント</th></tr></thead>
+        <tbody>
+          <tr><td>橋 / 箸 / 端</td><td class="big" style="font-size:1.15rem">はし / はシ / は̀し</td><td>/hasi/ /haʃi/ /həsi/</td><td>si・shi・曖昧母音 <code>̀</code></td></tr>
+          <tr><td>晴れ / 腫れ</td><td class="big" style="font-size:1.15rem">はれ / はレ</td><td>/haɾe/ /hale/</td><td>r 系（弾き音）／ l 系</td></tr>
+          <tr><td>切る / 着る / 斬る</td><td class="big" style="font-size:1.15rem">きる / きル / き̀る</td><td>/kiɾu/ /kilu/ /kəɾu/</td><td>r・l・曖昧母音</td></tr>
+          <tr><td>雨 / 飴</td><td class="big" style="font-size:1.15rem">あめ / あ̀め</td><td>/ame/ /əme/</td><td>第1音節の曖昧母音</td></tr>
+          <tr><td>紙 / 神 / 髪</td><td class="big" style="font-size:1.15rem">かみ / か̀み / かみ̀</td><td>/kami/ /kəmi/ /kamə/</td><td>記号の位置で3語を分離</td></tr>
+          <tr><td>江 / 絵</td><td class="big" style="font-size:1.15rem">え / ゑ</td><td>—</td><td>「え／ゑ」「お／を」は統合しない</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-<section id="status">
-<h2>07. 仕様の扱い</h2>
-<div class="panel"><h3>この仕様書で定義していること</h3>
-<ul>
-<li>漢字を使わず、ひらがなとラテン文字を中心にする。</li>
-<li>助詞は小文字ラテン文字で表し、助詞を境界に分かち書きする。</li>
-<li>外来語は発音に適応した大文字始まりの綴りにする。</li>
-<li>母音は a・i・u・e・o・ə の6種類。長母音は同じ母音を重ねる。</li>
-<li>r と l を区別し、l 系の字形もひらがなの一種として扱う。</li>
-<li>sh・chi・si・shi の読み分け、および「ん」=/n/ を定義する。</li>
-<li>ひらがなの基本構造を (C)(Q)V(N) とする。</li>
-<li>「を／お」「え／ゑ」を区別する。</li>
-</ul></div>
-<div class="panel"><h3>今後の詳細化が必要なこと</h3>
-<ul>
-<li>全子音の音素一覧と、各音素に対応する入力・仮名表。</li>
-<li>曖昧母音記号の全仮名への付与規則、Unicode正規化、フォント・IME実装。</li>
-<li>「を／お」「え／ゑ」の音声上の対立と語彙ごとの使い分け。</li>
-<li>外来語の音節化・母音挿入の完全な規則。</li>
-<li>助詞一覧、句読点、数字、固有名詞などの細則。</li>
-</ul></div>
-<p class="note">このページは東暦日本語の現在定義されている仕様を整理したもの。未定義の項目を推測で確定せず、今後の決定に合わせて更新する。</p>
-</section>
+  <section id="vowels">
+    <h2><span class="sec-num">02.</span>母音・子音・音節構造</h2>
+    <p>母音音素は5母音に曖昧母音 <code>/ə/</code> を加えた6種類。長母音は同じ母音を2つ重ねて表す（<code>aa ii uu ee oo əə</code>）。</p>
+    <div class="grid">
+      <div class="panel"><div class="big">a / i / u / e / o</div><div class="muted">基本5母音</div></div>
+      <div class="panel"><div class="big">ə（記号 <code>̀</code>）</div><div class="muted">英語 <em>about</em> の語頭に近い音。左上から右下への斜線（U+0300）。アクセント記号ではない。</div></div>
+      <div class="panel"><div class="big"><code>q</code> キー</div><div class="muted">曖昧母音 <code>/ə/</code> の入力に割り当て（例：<code>qa</code>→<code>あ̀</code>、<code>kq</code>→<code>か̀</code>、<code>sq</code>→<code>さ̀</code>）。</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>表記・入力</th><th>音声</th><th>説明</th></tr></thead>
+        <tbody>
+          <tr><td><code>si</code>（し）</td><td>/si/</td><td>歯茎摩擦音。シとは別の音。</td></tr>
+          <tr><td><code>shi</code>（シ）</td><td>/ʃi/</td><td>無声後部歯茎摩擦音。si と明確に区別。</td></tr>
+          <tr><td><code>chi</code>（ち）</td><td>/tʃi/</td><td>「ち」に対応する破擦音。</td></tr>
+          <tr><td>ん</td><td>/n/</td><td>常に /n/。後続音による /m/・/ŋ/ 変化を行わない。</td></tr>
+          <tr><td>(C)(Q)V(N)</td><td>音節構造</td><td>C＝子音、Q＝促音・拗音、V＝6母音、N＝撥音。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pair">
+      <div><strong>strike → suturaik</strong><div class="muted">子音連続に母音を補って東暦の音節に適応（su / tu / raik）。</div></div>
+      <div><strong>table → Teebul / party → Paatii</strong><div class="muted">外来語は大文字始まり。英語の l 音もそのまま反映。</div></div>
+    </div>
+  </section>
+
+  <section id="grammar">
+    <h2><span class="sec-num">03.</span>人称・若者言葉・新文法</h2>
+    <p>若者言葉やネット由来の語彙・口語活用がそのまま標準語化しており、一部では古語由来の表現が一周回って定着している。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>カテゴリ</th><th>東暦日本語</th><th>現代日本語の対応・メモ</th></tr></thead>
+        <tbody>
+          <tr><td>一人称（標準）</td><td><strong>わい</strong></td><td>日常・文章の標準。「<strong>わたし</strong>」は古風・改まった響き。</td></tr>
+          <tr><td>二人称（標準）</td><td><strong>じぶん</strong></td><td>相手を指す標準語（関西弁由来）。</td></tr>
+          <tr><td>否定（〜ない）</td><td><strong>のり</strong></td><td>例：しない → し<strong>のり</strong>、止められない → とめられ<strong>のり</strong></td></tr>
+          <tr><td>接続詞（順接）</td><td><strong>そうれ</strong></td><td>「そして」に相当。</td></tr>
+          <tr><td>接続詞（逆接）</td><td><strong>かなロ</strong></td><td>「しかし」に相当（<code>ロ</code> は l 系 <code>/l/</code>）。</td></tr>
+          <tr><td>過去形</td><td><strong>Keri</strong></td><td>活用が一周回り、文末に <code>Keri</code> を追加（例：すんでる <code>Keri</code>）。</td></tr>
+          <tr><td>重要語</td><td><strong>ばぐ</strong></td><td>奇妙なこと・不思議なこと・異常なこと。</td></tr>
+          <tr><td>標準化した若者言葉</td><td><strong>えぐい / がち / くさ / かみ / わんちゃん / りょ / おシ / Chil</strong></td><td>「推し」は <code>おシ</code>（「押し」=<code>おし</code> と区別）。「〜てる」「〜ちゃう」「ら抜き言葉」も標準。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ime">
+    <h2><span class="sec-num">04.</span>東暦日本語 ライブIME</h2>
+    <p>下の入力欄に直接ローマ字を打って試せます。<strong>Shift（大文字）で外来語モード</strong>に入り、スペースや句読点で自動でひらがなモードへ戻ります。</p>
+
+    <div class="ime-shell">
+      <div class="ime-status-bar">
+        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+          <span id="ime-mode-pill" class="mode-pill">あ ひらがなモード</span>
+          <label class="toggle-label"><input type="checkbox" id="opt-smart-particle" checked> 助詞を自動小文字＋分かち書き</label>
+        </div>
+        <div style="display:flex;gap:.35rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-xs" id="btn-smart-convert">文全体を東暦変換</button>
+          <button type="button" class="btn btn-xs" id="btn-copy-ime">コピー</button>
+          <button type="button" class="btn btn-xs" id="btn-clear-ime">クリア</button>
+        </div>
+      </div>
+
+      <textarea id="ime-input" class="ime-textarea" placeholder="例: wai わ Geem を する。 / sunderukeri / kanaro / kq sq qa / hashi"></textarea>
+
+      <div class="ime-compose-row">
+        <span>変換バッファ: <span id="buf-display" class="buf-val">-</span></span>
+        <div class="cand-bar" id="cand-bar">
+          <span class="muted" style="font-size:.82rem">「はし」「はれ」「きる」「かみ」「あめ」「おし」などを打つと候補が出ます</span>
+        </div>
+      </div>
+
+      <div class="ime-pad">
+        <div class="pad-group">
+          <span class="pad-label">特殊仮名・記号</span>
+          <button type="button" class="btn btn-xs" data-combine="1">̀（曖昧母音）</button>
+          <button type="button" class="btn btn-xs" data-ins="シ">シ (shi)</button>
+          <button type="button" class="btn btn-xs" data-ins="ラ">ラ</button>
+          <button type="button" class="btn btn-xs" data-ins="リ">リ</button>
+          <button type="button" class="btn btn-xs" data-ins="ル">ル</button>
+          <button type="button" class="btn btn-xs" data-ins="レ">レ</button>
+          <button type="button" class="btn btn-xs" data-ins="ロ">ロ</button>
+          <button type="button" class="btn btn-xs" data-ins="ゑ">ゑ</button>
+          <button type="button" class="btn btn-xs" data-ins="を">を</button>
+        </div>
+        <div class="pad-group">
+          <span class="pad-label">助詞・新語</span>
+          <button type="button" class="btn btn-xs" data-ins=" wa ">wa</button>
+          <button type="button" class="btn btn-xs" data-ins=" ga ">ga</button>
+          <button type="button" class="btn btn-xs" data-ins=" wo ">wo</button>
+          <button type="button" class="btn btn-xs" data-ins=" ni ">ni</button>
+          <button type="button" class="btn btn-xs" data-ins=" no ">no</button>
+          <button type="button" class="btn btn-xs" data-ins=" de ">de</button>
+          <button type="button" class="btn btn-xs" data-ins=" to ">to</button>
+          <button type="button" class="btn btn-xs" data-ins=" kara ">kara</button>
+          <button type="button" class="btn btn-xs" data-ins=" mo ">mo</button>
+          <button type="button" class="btn btn-xs" data-ins="e ">e</button>
+          <button type="button" class="btn btn-xs" data-ins=" Keri">Keri</button>
+          <button type="button" class="btn btn-xs" data-ins="ばぐ">ばぐ</button>
+          <button type="button" class="btn btn-xs" data-ins="のり">のり</button>
+          <button type="button" class="btn btn-xs" data-ins="そうれ">そうれ</button>
+          <button type="button" class="btn btn-xs" data-ins="かなロ">かなロ</button>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <span class="muted" style="font-size:.82rem;align-self:center">例文を試す:</span>
+        <button type="button" class="btn btn-xs" data-preset="わい wa Geem wo する。">基本文</button>
+        <button type="button" class="btn btn-xs" data-preset="はし wa は̀し de はシ wo おく。">はし／はシ／は̀し</button>
+        <button type="button" class="btn btn-xs" data-preset="じぶん、まじ de ばぐ な きょう da Keri。かなロ、わい wa まける き し のり！">会話・Keri・のり</button>
+        <button type="button" class="btn btn-xs" data-preset="ははははははとわらった。そうれ、かわのは̀しでももがながれてくるけり。">一括変換テスト</button>
+        <button type="button" class="btn btn-xs" data-preset="おじいさんはやまへシばかりにいって、わいはてーぶるのうえではシをつかう。">複合・誤爆テスト</button>
+      </div>
+
+      <p class="note" style="margin:.6rem 0 0">※入力のコツ：<code>r</code>＝ら行（/ɾ/）、<code>l</code>＝ラ行（/l/）、<code>si</code>＝し、<code>shi</code>＝シ、<code>q</code>＝曖昧母音 <code>̀</code>（<code>qa</code>→<code>あ̀</code>・<code>kq</code>→<code>か̀</code>・<code>qq</code>で直前の文字に付与）、<code>x</code>＝小書き（<code>xa</code>→<code>ぁ</code>・<code>xtu</code>→<code>っ</code>）、<code>Shift+英字</code>＝外来語モード。<strong>スペースで挟んだ助詞（例：<code> わ </code>→<code> wa </code>）や <code>keri</code>→<code>Keri</code>・<code>kanaro</code>→<code>かなロ</code> はリアルタイムで自動変換されます。</strong></p>
+    </div>
+  </section>
+
+  <section id="momotaro">
+    <h2><span class="sec-num">05.</span>作品例：ももたろう</h2>
+    <div class="panel">
+      <div class="story-controls">
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <label class="toggle-label"><input type="checkbox" id="toggle-ja" checked> 現代日本語訳を表示</label>
+          <label class="toggle-label"><input type="checkbox" id="toggle-hl" checked> 仕様ハイライト</label>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-copy-story">全文をコピー</button>
+      </div>
+
+      <div class="legend" style="margin-bottom:.85rem">
+        <span class="hl-particle">助詞 (wa/ga/wo…)</span>
+        <span class="hl-loan">外来語・Keri</span>
+        <span class="hl-new">新語・接続・否定 (ばぐ/のり/そうれ/かなロ/わい/じぶん)</span>
+        <span class="hl-ortho">特殊字形 (シ/ラ行/̀)</span>
+      </div>
+
+      <div id="story-container" class="story-grid"></div>
+    </div>
+  </section>
+
+  <section id="status">
+    <h2><span class="sec-num">06.</span>仕様の扱い・今後の拡張</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>決定済み</h3>
+        <ul>
+          <li>漢字・独立カタカナの廃止</li>
+          <li>助詞の小文字ラテン＋分かち書き</li>
+          <li>外来語の大文字始まり発音適応綴り</li>
+          <li>6母音（<code>a i u e o ə</code>）と長母音重ね</li>
+          <li><code>r</code>（/ɾ/）・<code>l</code>（/l/）、<code>si</code>・<code>shi</code>・<code>chi</code>、<code>ん</code>=/n/</li>
+          <li><code>を／お</code>、<code>え／ゑ</code> の区別</li>
+          <li><code>わい</code>・<code>じぶん</code>・<code>ばぐ</code>・<code>のり</code>・<code>そうれ</code>・<code>かなロ</code>・<code>Keri</code></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>今後の詳細化課題</h3>
+        <ul>
+          <li>全子音の音素一覧と完全な仮名・入力表</li>
+          <li>曖昧母音記号のUnicode正規化・フォント最適化</li>
+          <li>「を／お」「え／ゑ」の音声上の対立と語彙別規則</li>
+          <li>外来語の母音挿入・音節化の完全なアルゴリズム</li>
+          <li>助詞一覧・数字・固有名詞・句読点の細則</li>
+          <li>AI文脈判定によるネイティブIME（OS統合版）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>EC2045 · 東暦日本語 · 仕様書</footer>
+
+<footer>EC2045 · 東暦日本語 · 仕様書＆IMEデモ</footer>
+<div id="toast" class="toast">コピーしました</div>
+
+<script>
+(function(){
+  const COMB = '\u0300';
+
+  // --- Copy helper with fallback ---
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 1800);
+  }
+  function copyText(text, okMsg){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(()=>showToast(okMsg)).catch(()=>fallbackCopy(text, okMsg));
+    }else{
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast(okMsg); }
+    catch(e){ showToast('コピーに失敗しました'); }
+    document.body.removeChild(ta);
+  }
+
+  // --- Momotaro Story Data ---
+  const STORY = [
+    {
+      t: 'むかし むかし、ある ところ ni、おじいさん to おばあさん ga まったり Chil して すんでる Keri。',
+      j: '昔々、あるところに、おじいさんとおばあさんがのんびり暮らしていました。'
+    },
+    {
+      t: 'おじいさん wa やま e シばかり ni いって、おばあさん wa かわ no は̀し de せんたく してる Keri。そうれ、どんぶらこー、どんぶらこー to、えぐい おおきさ no もも ga ながれてくる Keri。',
+      j: 'おじいさんは山へ芝刈りに、おばあさんは川の端で洗濯をしていました。そして、大きな桃が流れてきました。'
+    },
+    {
+      t: 'おばあさん「え、なに これ、まじ de ばぐ なんだけど！ とめられ のり！」',
+      j: 'おばあさん「えっ、何これ、本当に奇妙すぎる！止められない！」'
+    },
+    {
+      t: 'いえ ni もってかえって きる to、なか kara がち げんきな あかちゃん ga でてくる Keri。',
+      j: '家に持ち帰って切ると、中からとても元気な赤ちゃんが出てきました。'
+    },
+    {
+      t: 'おじいさん「くさ、これ ばぐ すぎ！ かなロ、なんか かみ っぽい ぞ！」\nあかちゃん「わい wa ももたろう！」\nおじいさん「おお、わたし no こ ni なってくれ！」',
+      j: 'おじいさん「笑うしかない、奇妙すぎる！しかし、なんだかすごいぞ！」／赤ちゃん「僕は桃太郎！」／おじいさん「おお、私（古風な言い方）の子になってくれ！」'
+    },
+    {
+      t: 'そうれ、ももたろう wa すくすく でかく なる Keri。かなロ、おにがシま no おに ga えぐい ほど やばい こと wo してる to きく Keri。',
+      j: 'そして桃太郎はすくすく大きくなりました。しかし、鬼ヶ島の鬼がひどいことをしていると聞きました。'
+    },
+    {
+      t: 'ももたろう「わい ga おに wo たおシ ni いく！ だれ も とめられ のり！」',
+      j: '桃太郎「僕が鬼を倒しに行く！誰にも止められない！」'
+    },
+    {
+      t: 'きびだんご wo もらって でかける to、いぬ to さる to きじ ni であう Keri。',
+      j: 'きびだんごをもらって出かけると、犬と猿と雉に出会いました。'
+    },
+    {
+      t: 'いぬ「じぶん、どこ いく no？」\nももたろう「おにがシま de おに wo たおす。きびだんご あげる kara、じぶん mo Paatii ni はいって！」\nいぬ「りょ！」\nさる「がち de いく no？ かなり ばぐ だ かなロ、わんちゃん いける っしょ！」\nきじ「そら kara みれる kara、まける き し のり！」',
+      j: '犬「あなた、どこへ行くの？」／桃太郎「鬼ヶ島で鬼を倒す。団子をあげるから仲間になって！」／犬「了解！」／猿「本気？かなり無茶だけど、ワンチャンいけるかも！」／雉「空から見られるから負ける気がしない！」'
+    },
+    {
+      t: 'そうれ、おにがシま ni つく to、おにたち ga Teebul no うえ ni にく wo いっぱい おいて、はシ de たべてる Keri。',
+      j: 'そして鬼ヶ島に着くと、鬼たちがテーブルの上に肉をいっぱい置いて、箸で食べていました。'
+    },
+    {
+      t: 'おに「じぶんたち、だれ だ！」\nももたろう「わい wa ももたろう！ じぶんたち ga わるい こと やめ のり kara、きょう de おわり だ！」',
+      j: '鬼「お前たち、誰だ！」／桃太郎「僕は桃太郎！お前たちが悪事をやめないから、今日で終わりだ！」'
+    },
+    {
+      t: 'みんなで がち de たたかって、おに no Boss wo たおしちゃう Keri。',
+      j: 'みんなで本気で戦って、鬼のボスを倒してしまいました。'
+    },
+    {
+      t: 'おに「ごめん、もう わるい こと し のり kara ゆるして…」',
+      j: '鬼「ごめん、もう悪いことはしないから許して…」'
+    },
+    {
+      t: 'たからもの wo いっぱい もらって、みんなで うれしくて わらう Keri。「ははは！ きょう wa さいこう だ な！」 おしまい。',
+      j: '宝物をたくさんもらって、みんなで嬉しくて笑いました。「ははは！今日は最高だな！」おしまい。'
+    }
+  ];
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function highlightToreki(raw){
+    // Process token by token to avoid nested tag corruption
+    let s = escapeHtml(raw);
+    // Highlight combining-marked char, シ, ラ-ロ, ゑ, を
+    s = s.replace(/([ぁ-ゖラ-ロシゑを]\u0300|[シラ-ロゑ])/g, '<span class="hl-ortho">$1</span>');
+    // Highlight loans & Keri
+    s = s.replace(/\b(Geem|Chil|Paatii|Teebul|Boss|Keri)\b/g, '<span class="hl-loan">$1</span>');
+    // Highlight new words / connectors / pronouns
+    s = s.replace(/(そうれ|かな<span class="hl-ortho">ロ<\/span>|かなロ|ばぐ|のり|わい|じぶん|わたし|えぐい|がち|くさ|かみ|わんちゃん|りょ|お<span class="hl-ortho">シ<\/span>)/g, '<span class="hl-new">$1</span>');
+    // Highlight lowercase latin particles
+    s = s.replace(/(^|[\s「」『』、。！])(wa|ga|wo|ni|no|de|to|kara|mo|e)(?=[\s「」『』、。！？]|$)/g, '$1<span class="hl-particle">$2</span>');
+    return s.replace(/\n/g, '<br>');
+  }
+
+  const storyContainer = document.getElementById('story-container');
+  function renderStory(){
+    storyContainer.innerHTML = STORY.map(b => `
+      <div class="story-block">
+        <div class="story-toreki">${highlightToreki(b.t)}</div>
+        <div class="story-ja">${escapeHtml(b.j)}</div>
+      </div>
+    `).join('');
+  }
+  renderStory();
+
+  document.getElementById('toggle-ja').addEventListener('change', e=>{
+    storyContainer.classList.toggle('hide-ja', !e.target.checked);
+  });
+  document.getElementById('toggle-hl').addEventListener('change', e=>{
+    storyContainer.classList.toggle('no-hl', !e.target.checked);
+  });
+  document.getElementById('btn-copy-story').addEventListener('click', ()=>{
+    const full = STORY.map(b=>b.t).join('\n\n');
+    copyText(full, 'ももたろう全文をコピーしました');
+  });
+
+  // --- Toreki Japanese IME Engine ---
+  const ROMAJI = {
+    a:'あ', i:'い', u:'う', e:'え', o:'お',
+    qa:'あ'+COMB, qi:'い'+COMB, qu:'う'+COMB, qe:'え'+COMB, qo:'お'+COMB,
+    ka:'か', ki:'き', ku:'く', ke:'け', ko:'こ', kq:'か'+COMB,
+    ga:'が', gi:'ぎ', gu:'ぐ', ge:'げ', go:'ご', gq:'が'+COMB,
+    sa:'さ', si:'し', shi:'シ', su:'す', se:'せ', so:'そ', sq:'さ'+COMB,
+    za:'ざ', zi:'じ', ji:'じ', zu:'ず', ze:'ぜ', zo:'ぞ', zq:'ざ'+COMB,
+    ta:'た', ti:'ち', chi:'ち', tu:'つ', tsu:'つ', te:'て', to:'と', tq:'た'+COMB,
+    da:'だ', di:'ぢ', du:'づ', de:'で', do:'ど', dq:'だ'+COMB,
+    na:'な', ni:'に', nu:'ぬ', ne:'ね', no:'の', nq:'な'+COMB, nn:'ん',
+    ha:'は', hi:'ひ', hu:'ふ', fu:'ふ', he:'へ', ho:'ほ', hq:'は'+COMB,
+    ba:'ば', bi:'び', bu:'ぶ', be:'べ', bo:'ぼ', bq:'ば'+COMB,
+    pa:'ぱ', pi:'ぴ', pu:'ぷ', pe:'ぺ', po:'ぽ', pq:'ぱ'+COMB,
+    ma:'ま', mi:'み', mu:'む', me:'め', mo:'も', mq:'ま'+COMB,
+    ya:'や', yu:'ゆ', yo:'よ', yq:'や'+COMB,
+    ra:'ら', ri:'り', ru:'る', re:'れ', ro:'ろ', rq:'ら'+COMB,
+    la:'ラ', li:'リ', lu:'ル', le:'レ', lo:'ロ', lq:'ラ'+COMB,
+    wa:'わ', wi:'ゐ', we:'ゑ', wo:'を', wq:'わ'+COMB,
+    xa:'ぁ', xi:'ぃ', xu:'ぅ', xe:'ぇ', xo:'ぉ', xtu:'っ', xtsu:'っ', xya:'ゃ', xyu:'ゅ', xyo:'ょ',
+    kya:'きゃ', kyu:'きゅ', kyo:'きょ',
+    gya:'ぎゃ', gyu:'ぎゅ', gyo:'ぎょ',
+    sya:'しゃ', syu:'しゅ', syo:'しょ',
+    sha:'シゃ', shu:'シゅ', sho:'シょ',
+    zya:'じゃ', zyu:'じゅ', zyo:'じょ',
+    ja:'じゃ', ju:'じゅ', jo:'じょ',
+    tya:'ちゃ', tyu:'ちゅ', tyo:'ちょ',
+    cha:'ちゃ', chu:'ちゅ', cho:'ちょ',
+    nya:'にゃ', nyu:'にゅ', nyo:'にょ',
+    hya:'ひゃ', hyu:'ひゅ', hyo:'ひょ',
+    bya:'びゃ', byu:'びゅ', byo:'びょ',
+    pya:'ぴゃ', pyu:'ぴゅ', pyo:'ぴょ',
+    mya:'みゃ', myu:'みゅ', myo:'みょ',
+    rya:'りゃ', ryu:'りゅ', ryo:'りょ',
+    lya:'リゃ', lyu:'リゅ', lyo:'リょ'
+  };
+
+  const PARTICLE_MAP = {
+    'わ':' wa ', 'が':' ga ', 'を':' wo ', 'に':' ni ', 'の':' no ',
+    'で':' de ', 'と':' to ', 'から':' kara ', 'も':' mo '
+  };
+
+  const CANDIDATES = {
+    'はし': [['はし','橋'], ['はシ','箸'], ['は'+COMB+'し','端']],
+    'はシ': [['はし','橋'], ['はシ','箸'], ['は'+COMB+'し','端']],
+    'はれ': [['はれ','晴れ'], ['はレ','腫れ']],
+    'はレ': [['はれ','晴れ'], ['はレ','腫れ']],
+    'きる': [['きる','切る'], ['きル','着る'], ['き'+COMB+'る','斬る']],
+    'きル': [['きる','切る'], ['きル','着る'], ['き'+COMB+'る','斬る']],
+    'かみ': [['かみ','紙'], ['か'+COMB+'み','神'], ['かみ'+COMB,'髪']],
+    'あめ': [['あめ','雨'], ['あ'+COMB+'め','飴']],
+    'あし': [['あし','足'], ['あシ','脚'], ['あ'+COMB+'し','葦']],
+    'いし': [['いし','意思'], ['いシ','医師'], ['いし'+COMB,'石']],
+    'おし': [['おし','押し'], ['おシ','推し']],
+    'ふる': [['ふる','降る'], ['ふル','振る']],
+    'とり': [['とり','鳥'], ['とリ','捕り']],
+    'さる': [['さる','猿'], ['さル','去る']],
+    'え':   [['え','江'], ['ゑ','絵']],
+    'お':   [['お','御'], ['を','尾']],
+    'かなろ': [['かなロ','しかし']],
+    'そうれ': [['そうれ','そして']]
+  };
+
+  const imeInput = document.getElementById('ime-input');
+  const bufDisplay = document.getElementById('buf-display');
+  const modePill = document.getElementById('ime-mode-pill');
+  const candBar = document.getElementById('cand-bar');
+  const optSmart = document.getElementById('opt-smart-particle');
+
+  let romaBuf = '';
+  let loanMode = false;
+
+  function updateStatusUI(){
+    bufDisplay.textContent = romaBuf || '-';
+    if(loanMode){
+      modePill.textContent = 'A 外来語モード（Space/句読点で解除）';
+      modePill.classList.add('loan-active');
+    }else{
+      modePill.textContent = 'あ ひらがなモード';
+      modePill.classList.remove('loan-active');
+    }
+    updateCandidates();
+  }
+
+  function insertAtCursor(str){
+    const start = imeInput.selectionStart;
+    const end = imeInput.selectionEnd;
+    const val = imeInput.value;
+    imeInput.value = val.slice(0, start) + str + val.slice(end);
+    const pos = start + str.length;
+    imeInput.setSelectionRange(pos, pos);
+    imeInput.focus();
+  }
+
+  function updateCandidates(){
+    const pos = imeInput.selectionStart;
+    const before = imeInput.value.slice(0, pos);
+    let matchedKey = null;
+    for(const key of Object.keys(CANDIDATES)){
+      if(before.endsWith(key)){
+        if(!matchedKey || key.length > matchedKey.length) matchedKey = key;
+      }
+    }
+    if(!matchedKey){
+      candBar.innerHTML = '<span class="muted" style="font-size:.82rem">「はし」「はれ」「きる」「かみ」「あめ」「おし」などを打つと候補が出ます</span>';
+      return;
+    }
+    const items = CANDIDATES[matchedKey];
+    candBar.innerHTML = items.map(([txt, gloss]) =>
+      `<button type="button" class="cand-chip" data-rep-key="${escapeHtml(matchedKey)}" data-rep-val="${escapeHtml(txt)}">${escapeHtml(txt)}<small>${escapeHtml(gloss)}</small></button>`
+    ).join('');
+    candBar.querySelectorAll('.cand-chip').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const k = btn.getAttribute('data-rep-key');
+        const v = btn.getAttribute('data-rep-val');
+        const curPos = imeInput.selectionStart;
+        const val = imeInput.value;
+        const start = curPos - k.length;
+        if(start >= 0 && val.slice(start, curPos) === k){
+          imeInput.value = val.slice(0, start) + v + val.slice(curPos);
+          const np = start + v.length;
+          imeInput.setSelectionRange(np, np);
+          imeInput.focus();
+          updateCandidates();
+        }
+      });
+    });
+  }
+
+  function flushSingleNIfNeeded(nextChar){
+    if(romaBuf === 'n' && nextChar && !'aiueoyqn'.includes(nextChar)){
+      insertAtCursor('ん');
+      romaBuf = '';
+    }
+  }
+
+  function checkBufferConvert(){
+    if(ROMAJI[romaBuf]){
+      insertAtCursor(ROMAJI[romaBuf]);
+      romaBuf = '';
+      return true;
+    }
+    // Check sokuon (double consonant except n, q)
+    if(romaBuf.length === 2 && romaBuf[0] === romaBuf[1] && /[bcdfghjklmprstvwxz]/.test(romaBuf[0])){
+      insertAtCursor('っ');
+      romaBuf = romaBuf[1];
+      return true;
+    }
+    // Check if buffer cannot match any prefix
+    const keys = Object.keys(ROMAJI);
+    if(!keys.some(k => k.startsWith(romaBuf))){
+      // Try flushing last char cleanly
+      const last = romaBuf[romaBuf.length - 1];
+      romaBuf = last;
+      if(!keys.some(k => k.startsWith(romaBuf))){
+        insertAtCursor(romaBuf);
+        romaBuf = '';
+      }
+    }
+    return false;
+  }
+
+  // --- Realtime auto-conversion rules ---
+  const REALTIME_PARTICLE_MAP = [
+    ['からは','kara wa'], ['からも','kara mo'], ['までは','made wa'], ['までも','made mo'],
+    ['では','de wa'], ['には','ni wa'], ['とは','to wa'], ['へは','e wa'],
+    ['のは','no wa'], ['のが','no ga'], ['のを','no wo'], ['ので','node'], ['のに','noni'],
+    ['でも','demo'], ['にも','ni mo'], ['とも','to mo'], ['から','kara'], ['まで','made'], ['より','yori'],
+    ['は','wa'], ['わ','wa'], ['が','ga'], ['を','wo'], ['に','ni'], ['の','no'],
+    ['で','de'], ['と','to'], ['も','mo'], ['へ','e'], ['え','e'], ['や','ya']
+  ];
+
+  // Auto-convert frequently typed words like keri -> Keri (no Shift needed) and kanaro -> かなロ
+  function autoConvertRealtimeKeywords(){
+    const pos = imeInput.selectionStart;
+    const val = imeInput.value;
+    const before = val.slice(0, pos);
+
+    // keri (typed as けり) -> Keri (adds leading space if stuck directly to kana)
+    if(before.endsWith('けり')){
+      const start = pos - 2;
+      const prevChar = start > 0 ? val[start - 1] : '';
+      const needSpace = prevChar !== '' && !/[\s「『（(、。！？]/.test(prevChar);
+      const repl = (needSpace ? ' ' : '') + 'Keri';
+      imeInput.value = val.slice(0, start) + repl + val.slice(pos);
+      const np = start + repl.length;
+      imeInput.setSelectionRange(np, np);
+      return true;
+    }
+
+    // kanaro (typed as かなろ) -> かなロ
+    if(before.endsWith('かなろ')){
+      const start = pos - 3;
+      imeInput.value = val.slice(0, start) + 'かなロ' + val.slice(pos);
+      imeInput.setSelectionRange(pos, pos);
+      return true;
+    }
+
+    return false;
+  }
+
+  // Convert standalone particle surrounded by spaces (or start/end boundary) when Space/punctuation is pressed
+  function autoFormatLastParticle(hasTrailingSpace){
+    if(!optSmart.checked) return false;
+    const pos = imeInput.selectionStart;
+    const val = imeInput.value;
+    const limit = hasTrailingSpace && val[pos - 1] === ' ' ? pos - 1 : pos;
+    const before = val.slice(0, limit);
+    const after = val.slice(limit);
+
+    // 1. Check kana particle preceded by whitespace/start/open-quote (e.g., "わい わ " -> "わい wa ", "わい は " -> "わい wa ")
+    for(const [k, rep] of REALTIME_PARTICLE_MAP){
+      if(before.endsWith(k)){
+        const start = limit - k.length;
+        const prevChar = start > 0 ? before[start - 1] : '';
+        if(start === 0 || /[\s「『（(、。！？]/.test(prevChar)){
+          // If user typed "わい わ" and pressed Space, turn "わ" -> "wa"
+          imeInput.value = val.slice(0, start) + rep + after;
+          const np = start + rep.length + (hasTrailingSpace && val[pos - 1] === ' ' ? 1 : 0);
+          imeInput.setSelectionRange(np, np);
+          return true;
+        }
+      }
+    }
+
+    // 2. Also handle already-typed lowercase latin particle stuck to previous kana
+    const m = before.match(/(wa|ga|wo|ni|no|de|to|kara|made|mo|ya|yori|demo|node|noni)$/);
+    if(m && (before.length === m[0].length || before[before.length - m[0].length - 1] !== ' ')){
+      const start = limit - m[0].length;
+      imeInput.value = val.slice(0, start) + ' ' + m[0] + after;
+      const np = pos + 1;
+      imeInput.setSelectionRange(np, np);
+      return true;
+    }
+
+    return false;
+  }
+
+  imeInput.addEventListener('keydown', e=>{
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const key = e.key;
+
+    // Backspace clears romaBuf first
+    if(key === 'Backspace'){
+      if(romaBuf.length > 0){
+        e.preventDefault();
+        romaBuf = romaBuf.slice(0, -1);
+        updateStatusUI();
+      }
+      setTimeout(updateCandidates, 0);
+      return;
+    }
+
+    // Space / punctuation ends loanMode or commits 'n'
+    if(key === ' ' || key === 'Enter' || key === '.' || key === ',' || key === '!' || key === '?' || key === '。' || key === '、'){
+      if(romaBuf === 'n'){
+        insertAtCursor('ん');
+        romaBuf = '';
+      }else if(romaBuf.length > 0){
+        if(optSmart.checked && ['wa','ga','wo','ni','no','de','to','kara','mo'].includes(romaBuf)){
+          insertAtCursor(' ' + romaBuf);
+        }else{
+          insertAtCursor(romaBuf);
+        }
+        romaBuf = '';
+      }
+      if(loanMode){
+        loanMode = false;
+      }
+      if(key === '.' || key === ',' || key === '!' || key === '?'){
+        autoConvertRealtimeKeywords();
+        autoFormatLastParticle(false);
+      }
+      if(key === '.'){
+        e.preventDefault();
+        insertAtCursor('。');
+      }else if(key === ','){
+        e.preventDefault();
+        insertAtCursor('、');
+      }else if(key === '!'){
+        e.preventDefault();
+        insertAtCursor('！');
+      }else if(key === '?'){
+        e.preventDefault();
+        insertAtCursor('？');
+      }else if(key === ' '){
+        autoConvertRealtimeKeywords();
+        autoFormatLastParticle(false);
+      }
+      setTimeout(updateStatusUI, 0);
+      return;
+    }
+
+    // Uppercase letter enters Loan Mode (Shift = 外来語スイッチ)
+    if(/^[A-Z]$/.test(key)){
+      e.preventDefault();
+      if(romaBuf === 'n'){ insertAtCursor('ん'); romaBuf = ''; }
+      else if(romaBuf.length > 0){ insertAtCursor(romaBuf); romaBuf = ''; }
+      loanMode = true;
+      insertAtCursor(key);
+      updateStatusUI();
+      return;
+    }
+
+    // Lowercase in Loan Mode stays verbatim Latin
+    if(loanMode && /^[a-z0-9'-]$/.test(key)){
+      e.preventDefault();
+      insertAtCursor(key);
+      updateStatusUI();
+      return;
+    }
+
+    // Lowercase in Hiragana Mode
+    if(!loanMode && /^[a-z]$/.test(key)){
+      e.preventDefault();
+      // qq adds combining grave directly to previous character
+      if(romaBuf === 'q' && key === 'q'){
+        insertAtCursor(COMB);
+        romaBuf = '';
+        updateStatusUI();
+        return;
+      }
+      // Smart particle shortcut when user types `wa`, `wo`, etc. right after kana/space
+      flushSingleNIfNeeded(key);
+      romaBuf += key;
+      checkBufferConvert();
+      autoConvertRealtimeKeywords();
+      updateStatusUI();
+    }
+  });
+
+  imeInput.addEventListener('input', e=>{
+    if(e.isComposing) return;
+    const pos = imeInput.selectionStart;
+    const ch = pos > 0 ? imeInput.value[pos - 1] : '';
+    if(ch === ' ' || ch === '　'){
+      autoFormatLastParticle(true);
+    }else{
+      autoConvertRealtimeKeywords();
+    }
+    updateCandidates();
+  });
+
+  imeInput.addEventListener('click', updateCandidates);
+  imeInput.addEventListener('keyup', e=>{
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) updateCandidates();
+  });
+
+  // Pad insertion buttons
+  document.querySelectorAll('[data-ins]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(romaBuf.length > 0){ insertAtCursor(romaBuf); romaBuf = ''; }
+      loanMode = false;
+      insertAtCursor(btn.getAttribute('data-ins'));
+      updateStatusUI();
+    });
+  });
+  document.querySelectorAll('[data-combine]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      insertAtCursor(COMB);
+      updateStatusUI();
+    });
+  });
+
+  // Presets
+  document.querySelectorAll('[data-preset]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      romaBuf = '';
+      loanMode = false;
+      imeInput.value = btn.getAttribute('data-preset');
+      imeInput.focus();
+      imeInput.setSelectionRange(imeInput.value.length, imeInput.value.length);
+      updateStatusUI();
+    });
+  });
+
+  // --- Enhanced Smart Particle & Orthography Engine (v2) ---
+  const LOAN_LEXICON = [
+    ['ぱーてぃー', 'Paatii'], ['てーぶる', 'Teebul'], ['げーむ', 'Geem'],
+    ['ぼす', 'Boss'], ['ちる', 'Chil'], ['けり', 'Keri'],
+    ['すとらいく', 'Suturaik'], ['らいと', 'Light']
+  ];
+
+  // Protected vocabulary: prevents particle mis-conversion inside words (e.g., もも, はは, ともだち, ながれる, かわ)
+  const PROTECTED_WORDS = [
+    // Pronouns & people
+    'おじいさん','おばあさん','ももたろう','じぶんたち','ともだち','あかちゃん','おにがシま','おにたち',
+    'わたし','じぶん','わい','おに','いぬ','さる','きじ','ははは','はは','ちち','ひと','だれ','みんな','こども','こ',
+    // Nouns & Toreki vocabulary
+    'きびだんご','たからもの','シばかり','せんたく','おおきさ','がっこう','てんき','にほんご','どうが',
+    'は̀し','はシ','はし','かわ','やま','いえ','そら','にく','もも','ごはん','りんご','みかん','さかな',
+    'かみ','か̀み','かみ̀','あめ','あ̀め','かき','か̀き','はな','は̀な','くも','く̀も','さけ','さ̀け',
+    'あし','あシ','あ̀し','いし','いシ','いし̀','おシ','おし','とり','とリ','さる','さル','はれ','はレ',
+    'ばぐ','のり','そうれ','かなロ','かなろ','わんちゃん','まじ','がち','えぐい','くさ','りょ',
+    'むかし','きょう','あした','きのう','いま','ここ','そこ','どこ','これ','それ','あれ','なに','なん',
+    'ところ','とき','こと','もの','なか','うえ','した','まえ','うしろ','よこ','て','め','くち','みみ','き',
+    'ほん','みず','おちゃ','おかね','しごと','べんきょう','うた','ゑ',
+    // Verbs / adjectives / adverbs / expressions
+    'ながれてくる','もってかえって','たおしちゃう','なんだけど','うれしくて','とめられ','たたかって',
+    'まったり','どんぶらこー','すくすく','いっぱい','めっちゃ','すごく','かなり','ほんとう','ぜんぜん',
+    'でてくる','していく','してる','すんでる','たべてる','たべる','みてみる','みれる','みてる','みる',
+    'わらった','わらう','きく','であう','でかける','もらって','あげる','はいって','いける','ついてく',
+    'たおす','たおシ','き̀る','きル','きる','ふル','ふる','やめ','ゆるして','おいて','つく','まける',
+    'おおきな','おおきい','ちいさい','げんきな','げんき','でかく','わるい','やばい','さいこう','おいしい',
+    'ある','いる','する','なる','いく','くる','だ','です','だよ','だね','っぽい','すぎ','っしょ','もう','すぐ',
+    'おかしい','おもしろい','たのしい','うれしい','かなしい','だるい','うざい','すき','きらい','いい','よい',
+    'わからない','わから','しらない','できない','たべれない','みれない','とまらない'
+  ].sort((a,b) => b.length - a.length);
+
+  const MULTI_PARTICLES = [
+    ['からは', 'kara wa'], ['からも', 'kara mo'], ['までは', 'made wa'], ['までも', 'made mo'],
+    ['では', 'de wa'], ['には', 'ni wa'], ['とは', 'to wa'], ['へは', 'e wa'],
+    ['のは', 'no wa'], ['のが', 'no ga'], ['のを', 'no wo'], ['ので', 'node'], ['のに', 'noni'],
+    ['でも', 'demo'], ['にも', 'ni mo'], ['とも', 'to mo'], ['から', 'kara'], ['まで', 'made'],
+    ['より', 'yori']
+  ];
+
+  const SINGLE_PARTICLES = {
+    'は': 'wa', 'が': 'ga', 'を': 'wo', 'に': 'ni', 'の': 'no',
+    'で': 'de', 'と': 'to', 'も': 'mo', 'へ': 'e', 'や': 'ya'
+  };
+
+  const KANA_RE = /[ぁ-ゖラ-ロシゑを\u0300ー]/;
+  const LATIN_PARTICLE_SET = new Set(['wa','ga','wo','ni','no','de','to','kara','made','mo','e','ya','yori','demo','node','noni']);
+  const PUNCT_OPEN = '「『（(“';
+  const PUNCT_CLOSE = '」』、。！？…）)”.,!?';
+
+  function smartConvertSentence(text){
+    let s = text;
+    let convertedCount = 0;
+
+    // 1. Replace known kana loanwords & connectors
+    for(const [k, v] of LOAN_LEXICON){
+      if(s.includes(k)){
+        s = s.split(k).join(v);
+      }
+    }
+    s = s.replace(/かなろ/g, 'かなロ');
+    s = s.replace(/はははははは(?=と| to)/g, 'はは wa ははは');
+
+    // 2. Tokenize carefully preserving spaces, punctuation, Latin words, and protected Japanese words
+    const tokens = [];
+    let i = 0;
+    while(i < s.length){
+      const ch = s[i];
+
+      // Whitespace
+      if(/\s/.test(ch)){
+        let j = i;
+        while(j < s.length && /\s/.test(s[j])) j++;
+        tokens.push({ type: 'space', val: s.slice(i, j) });
+        i = j;
+        continue;
+      }
+
+      // Punctuation
+      if(PUNCT_OPEN.includes(ch) || PUNCT_CLOSE.includes(ch)){
+        tokens.push({ type: 'punct', val: ch });
+        i++;
+        continue;
+      }
+
+      // Existing Latin word (particles or Loanwords like Geem / Keri)
+      if(/[A-Za-z]/.test(ch)){
+        let j = i;
+        while(j < s.length && /[A-Za-z0-9'-]/.test(s[j])) j++;
+        const word = s.slice(i, j);
+        if(LATIN_PARTICLE_SET.has(word)){
+          tokens.push({ type: 'particle', val: word });
+        }else{
+          tokens.push({ type: 'loan', val: word });
+        }
+        i = j;
+        continue;
+      }
+
+      // Match longest protected word starting at i
+      let matchedWord = null;
+      for(const w of PROTECTED_WORDS){
+        if(s.startsWith(w, i)){
+          matchedWord = w;
+          break;
+        }
+      }
+      if(matchedWord){
+        tokens.push({ type: 'word', val: matchedWord });
+        i += matchedWord.length;
+        continue;
+      }
+
+      // Match multi-char particles ONLY when preceded by a word/loan/closed-punct
+      const prev = tokens.length ? tokens[tokens.length - 1] : null;
+      const canBeParticle = prev && (prev.type === 'word' || prev.type === 'loan' || prev.type === 'unknown' || (prev.type === 'punct' && PUNCT_CLOSE.includes(prev.val)));
+
+      if(canBeParticle){
+        // Helper: check if position pos starts a protected multi-char word (len >= 2)
+        const startsProtectedAt = (pos) => {
+          for(const w of PROTECTED_WORDS){
+            if(w.length >= 2 && s.startsWith(w, pos)) return true;
+          }
+          return false;
+        };
+
+        let mp = null;
+        for(const [k, v] of MULTI_PARTICLES){
+          if(s.startsWith(k, i)){
+            // Don't merge a 2nd char into a multi-particle if that char starts a protected word (e.g., の+は̀し, で+もも, で+はシ)
+            if(k.length >= 2 && s[i + k.length] === COMB) continue;
+            if(k.length === 2 && startsProtectedAt(i + 1)) continue;
+            mp = [k, v];
+            break;
+          }
+        }
+        if(mp){
+          tokens.push({ type: 'particle', val: mp[1] });
+          convertedCount++;
+          i += mp[0].length;
+          continue;
+        }
+
+        // Single-char particle check (never split a char with combining grave accent)
+        if(SINGLE_PARTICLES[ch] && s[i + 1] !== COMB){
+          const nextCh = s[i + 1] || '';
+          const isEndOrPunct = nextCh === '' || /\s/.test(nextCh) || PUNCT_CLOSE.includes(nextCh);
+          const isBeforeWord = KANA_RE.test(nextCh) || /[A-Za-z]/.test(nextCh) || PUNCT_OPEN.includes(nextCh);
+          // Avoid turning sentence-final `で`/`と`/`や`/`に` only when clearly followed by nothing? Actually allow standard particles before words/punct.
+          if(isBeforeWord || (isEndOrPunct && ['は','が','を','に','の','で','も','へ'].includes(ch))){
+            tokens.push({ type: 'particle', val: SINGLE_PARTICLES[ch] });
+            convertedCount++;
+            i++;
+            continue;
+          }
+        }
+      }
+
+      // Fallback: collect single kana chunk as unknown word (keeps consecutive unknown chars together unless a particle appears)
+      let val = ch;
+      if(i + 1 < s.length && s[i + 1] === COMB){
+        val += COMB;
+        i++;
+      }
+      if(prev && prev.type === 'unknown'){
+        prev.val += val;
+      }else{
+        tokens.push({ type: 'unknown', val });
+      }
+      i++;
+    }
+
+    // 3. Reassemble with clean spacing around particles and capitalized loanwords
+    let out = '';
+    for(let idx = 0; idx < tokens.length; idx++){
+      const tok = tokens[idx];
+      const prev = idx > 0 ? tokens[idx - 1] : null;
+      const next = idx + 1 < tokens.length ? tokens[idx + 1] : null;
+
+      if(tok.type === 'space'){
+        // Skip duplicate spaces; spacing will be normalized below
+        if(out.length > 0 && !out.endsWith(' ') && !out.endsWith('\n')){
+          out += ' ';
+        }
+        continue;
+      }
+
+      if(tok.type === 'particle'){
+        if(out.length > 0 && !out.endsWith(' ') && !out.endsWith('\n') && !PUNCT_OPEN.includes(out[out.length - 1])){
+          out += ' ';
+        }
+        out += tok.val;
+        if(next && next.type !== 'space' && !(next.type === 'punct' && PUNCT_CLOSE.includes(next.val))){
+          out += ' ';
+        }
+        continue;
+      }
+
+      if(tok.type === 'loan'){
+        if(out.length > 0 && !out.endsWith(' ') && !out.endsWith('\n') && !PUNCT_OPEN.includes(out[out.length - 1])){
+          out += ' ';
+        }
+        out += tok.val;
+        if(next && next.type !== 'space' && next.type !== 'punct'){
+          out += ' ';
+        }
+        continue;
+      }
+
+      if(tok.type === 'punct'){
+        if(PUNCT_CLOSE.includes(tok.val)){
+          out = out.replace(/ +$/, '');
+        }
+        out += tok.val;
+        continue;
+      }
+
+      out += tok.val;
+    }
+
+    out = out.replace(/ {2,}/g, ' ').replace(/ ([、。！？…])/g, '$1').trim();
+    return { text: out, count: convertedCount };
+  }
+
+  document.getElementById('btn-smart-convert').addEventListener('click', ()=>{
+    if(!imeInput.value.trim()){
+      showToast('先に文章を入力するか例文を選んでください');
+      return;
+    }
+    const res = smartConvertSentence(imeInput.value);
+    imeInput.value = res.text;
+    updateStatusUI();
+    if(res.count > 0){
+      showToast(`助詞 ${res.count}箇所を東暦表記に変換しました`);
+    }else{
+      showToast('東暦表記に整形しました');
+    }
+  });
+
+  document.getElementById('btn-copy-ime').addEventListener('click', ()=>{
+    copyText(imeInput.value, '入力テキストをコピーしました');
+  });
+  document.getElementById('btn-clear-ime').addEventListener('click', ()=>{
+    imeInput.value = '';
+    romaBuf = '';
+    loanMode = false;
+    imeInput.focus();
+    updateStatusUI();
+  });
+
+  // Initial sample inside IME so it opens ready to explore
+  imeInput.value = 'わい wa Geem wo する。';
+  updateStatusUI();
+})();
+</script>
 </body>
 </html>
